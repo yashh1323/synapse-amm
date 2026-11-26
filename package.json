@@ -1,0 +1,25 @@
+{
+  "name": "synapse-amm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "train": "cargo run --release --bin synapse-train",
+    "compile": "node scripts/compile.mjs",
+    "test:evm": "node --experimental-strip-types tests/evm-parity.test.ts",
+    "test": "cargo test --workspace && node scripts/compile.mjs && node --experimental-strip-types tests/evm-parity.test.ts",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "wallet": "node scripts/wallet.mjs",
+    "deploy:live": "node scripts/deploy-live.mjs"
+  },
+  "dependencies": {
+    "solc": "0.8.29",
+    "typescript": "^5.8.2",
+    "viem": "2.58.6",
+    "vite": "^6.3.5"
+  },
+  "devDependencies": {
+    "ganache": "7.9.2"
+  }
+}

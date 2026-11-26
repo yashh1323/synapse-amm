@@ -1,0 +1,706 @@
+{
+  "modelHash": "0x39e509cce398a525f3a82a0f42164da679ff2641733ad890e415db856da2edad",
+  "scale": 1024,
+  "vectors": [
+    {
+      "features": [0, 0, 0, 0, 0],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11547, 2095, -7355]
+    },
+    {
+      "features": [2048, 2048, 2048, 2048, 2048],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-85757, 21234, 45571]
+    },
+    {
+      "features": [-512, 1024, 0, 256, 768],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [13438, 1516, -7188]
+    },
+    {
+      "features": [50, 120, 256, 110, 0],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11070, 2241, -7398]
+    },
+    {
+      "features": [480, 520, 768, 510, 384],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-8107, 6727, -1086]
+    },
+    {
+      "features": [1550, 1780, 1650, 1420, 1536],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-61423, 16688, 30950]
+    },
+    {
+      "features": [1024, 1024, 1024, 1024, 1024],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-33255, 11425, 14024]
+    },
+    {
+      "features": [120, 820, 512, 340, 384],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-538, 5271, -5392]
+    },
+    {
+      "features": [950, 1120, 1280, 900, 1152],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-34875, 11728, 14998]
+    },
+    {
+      "features": [-2048, -1024, 512, 1024, 2048],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [24000, -1717, -6252]
+    },
+    {
+      "features": [562, 303, 661, 645, 750],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-10647, 7202, 439]
+    },
+    {
+      "features": [206, 117, 269, 195, 120],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10491, 2419, -7449]
+    },
+    {
+      "features": [1019, 1469, 1475, 1253, 1275],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-45838, 13776, 21585]
+    },
+    {
+      "features": [1844, 1331, 1399, 698, 982],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-46658, 13929, 22078]
+    },
+    {
+      "features": [868, 516, 590, 686, 497],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-14741, 7967, 2900]
+    },
+    {
+      "features": [231, 65, 311, 196, 414],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10117, 2533, -7482]
+    },
+    {
+      "features": [1848, 1841, 1601, 1946, 1503],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-71624, 18593, 37079]
+    },
+    {
+      "features": [1503, 1459, 1083, 872, 1526],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-45819, 13772, 21573]
+    },
+    {
+      "features": [197, 63, 268, 143, 547],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11028, 2254, -7401]
+    },
+    {
+      "features": [776, 1855, 1173, 1251, 813],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-39150, 12527, 17566]
+    },
+    {
+      "features": [1193, 1437, 1346, 1010, 1320],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-44089, 13449, 20534]
+    },
+    {
+      "features": [312, 810, 670, 663, 770],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-11733, 7405, 1092]
+    },
+    {
+      "features": [334, 892, 742, 575, 514],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-10561, 7186, 388]
+    },
+    {
+      "features": [246, 343, 154, 167, 263],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [9996, 2571, -7493]
+    },
+    {
+      "features": [1211, 1474, 1409, 1420, 1576],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-52153, 14956, 25379]
+    },
+    {
+      "features": [157, 75, 246, 243, 217],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10828, 2316, -7419]
+    },
+    {
+      "features": [369, 770, 623, 486, 227],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-5715, 6280, -2523]
+    },
+    {
+      "features": [375, 638, 668, 605, 240],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-6906, 6503, -1807]
+    },
+    {
+      "features": [1718, 1494, 1628, 1126, 1269],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-55781, 15634, 27560]
+    },
+    {
+      "features": [87, 252, 179, 225, 253],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10955, 2277, -7408]
+    },
+    {
+      "features": [520, 691, 481, 453, 602],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-7919, 6692, -1198]
+    },
+    {
+      "features": [1097, 1666, 1524, 1711, 1260],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-54497, 15394, 26788]
+    },
+    {
+      "features": [339, 817, 668, 341, 386],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-5412, 6224, -2705]
+    },
+    {
+      "features": [2024, 2021, 1374, 1921, 1456],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-72507, 18758, 37609]
+    },
+    {
+      "features": [174, 921, 463, 201, 504],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-666, 5314, -5422]
+    },
+    {
+      "features": [472, 760, 801, 682, 279],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-11741, 7406, 1097]
+    },
+    {
+      "features": [419, 1036, 872, 645, 637],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-15854, 8175, 3569]
+    },
+    {
+      "features": [1750, 1692, 1337, 1654, 1590],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-63542, 17083, 32223]
+    },
+    {
+      "features": [82, 257, 353, 220, 164],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10928, 2285, -7410]
+    },
+    {
+      "features": [1771, 1952, 1373, 1356, 1370],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-61013, 16611, 30703]
+    },
+    {
+      "features": [49, 243, 82, 49, 383],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11597, 2080, -7351]
+    },
+    {
+      "features": [1968, 1350, 1083, 2048, 1022],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-61911, 16779, 31243]
+    },
+    {
+      "features": [1473, 2048, 977, 1441, 1817],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-57927, 16034, 28849]
+    },
+    {
+      "features": [75, 343, 539, 81, 326],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10193, 2510, -7475]
+    },
+    {
+      "features": [85, 42, 389, 69, 195],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11334, 2161, -7374]
+    },
+    {
+      "features": [464, 717, 866, 488, 681],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-12162, 7485, 1350]
+    },
+    {
+      "features": [1367, 1178, 1776, 1919, 1386],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-60418, 16500, 30346]
+    },
+    {
+      "features": [11, 351, 144, 179, 41],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11142, 2220, -7391]
+    },
+    {
+      "features": [600, 884, 794, 645, 663],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-16535, 8302, 3978]
+    },
+    {
+      "features": [650, 852, 593, 316, 509],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-9743, 7033, -103]
+    },
+    {
+      "features": [1764, 1068, 1674, 1361, 1726],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-59750, 16375, 29944]
+    },
+    {
+      "features": [155, 323, 195, 207, 315],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10452, 2431, -7452]
+    },
+    {
+      "features": [142, 53, 392, 69, 167],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11052, 2247, -7399]
+    },
+    {
+      "features": [182, 286, 155, 127, 190],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10620, 2379, -7438]
+    },
+    {
+      "features": [1526, 1846, 1511, 880, 1268],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-51711, 14873, 25114]
+    },
+    {
+      "features": [1400, 1565, 2041, 2048, 1084],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-65923, 17528, 33654]
+    },
+    {
+      "features": [377, 619, 439, 317, 615],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-3342, 5837, -3949]
+    },
+    {
+      "features": [180, 17, 414, 287, 452],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [9366, 2763, -7549]
+    },
+    {
+      "features": [606, 184, 485, 722, 178],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-5643, 6267, -2566]
+    },
+    {
+      "features": [146, 0, 457, 94, 211],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11168, 2212, -7389]
+    },
+    {
+      "features": [62, 77, 523, 67, 296],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11600, 2079, -7351]
+    },
+    {
+      "features": [260, 244, 229, 281, 49],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [9672, 2670, -7522]
+    },
+    {
+      "features": [497, 1100, 464, 401, 550],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-9386, 6966, -317]
+    },
+    {
+      "features": [164, 176, 17, 153, 326],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11013, 2259, -7403]
+    },
+    {
+      "features": [252, 0, 263, 102, 289],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10852, 2308, -7417]
+    },
+    {
+      "features": [1320, 1456, 1019, 1242, 1439],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-46457, 13892, 21957]
+    },
+    {
+      "features": [127, 246, 427, 164, 78],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10718, 2350, -7429]
+    },
+    {
+      "features": [1758, 1331, 1561, 1472, 1938],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-63461, 17068, 32174]
+    },
+    {
+      "features": [819, 598, 615, 795, 417],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-15734, 8152, 3496]
+    },
+    {
+      "features": [273, 354, 330, 121, 194],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [8982, 2881, -7583]
+    },
+    {
+      "features": [361, 753, 628, 606, 573],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-9477, 6983, -262]
+    },
+    {
+      "features": [579, 583, 753, 702, 265],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-11451, 7352, 923]
+    },
+    {
+      "features": [2048, 1393, 1321, 921, 2005],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-59230, 16278, 29632]
+    },
+    {
+      "features": [1603, 1777, 1500, 1921, 1029],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-62944, 16972, 31863]
+    },
+    {
+      "features": [181, 145, 217, 113, 42],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10578, 2392, -7441]
+    },
+    {
+      "features": [407, 800, 396, 638, 363],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-7099, 6539, -1691]
+    },
+    {
+      "features": [337, 791, 654, 475, 603],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-8249, 6754, -1000]
+    },
+    {
+      "features": [906, 1390, 961, 1047, 915],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-33376, 11448, 14097]
+    },
+    {
+      "features": [97, 27, 184, 215, 0],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10820, 2318, -7420]
+    },
+    {
+      "features": [939, 419, 1057, 731, 472],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-20024, 8954, 6074]
+    },
+    {
+      "features": [717, 677, 654, 409, 392],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-10330, 7143, 249]
+    },
+    {
+      "features": [119, 435, 371, 278, 137],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [9050, 2860, -7577]
+    },
+    {
+      "features": [309, 617, 890, 384, 362],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-6048, 6342, -2323]
+    },
+    {
+      "features": [913, 1965, 1063, 1360, 913],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-42791, 13207, 19754]
+    },
+    {
+      "features": [1204, 1043, 1987, 2001, 1210],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-58962, 16228, 29471]
+    },
+    {
+      "features": [230, 753, 635, 302, 734],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-4991, 6145, -2958]
+    },
+    {
+      "features": [591, 1210, 511, 608, 757],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-16305, 8259, 3839]
+    },
+    {
+      "features": [17, 189, 541, 120, 298],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11629, 2070, -7348]
+    },
+    {
+      "features": [1852, 1823, 1473, 1509, 1805],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-67173, 17762, 34404]
+    },
+    {
+      "features": [650, 398, 546, 801, 485],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-11593, 7379, 1008]
+    },
+    {
+      "features": [1370, 1514, 1081, 1378, 2031],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-54097, 15319, 26548]
+    },
+    {
+      "features": [1916, 1562, 1710, 1255, 1192],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-60871, 16584, 30618]
+    },
+    {
+      "features": [1539, 1827, 2046, 1708, 1013],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-65306, 17413, 33283]
+    },
+    {
+      "features": [2018, 1830, 1518, 1922, 1889],
+      "expectedRegime": 2,
+      "expectedLabel": "ToxicMevBurst",
+      "expectedFeeBps": 100,
+      "expectedLogits": [-75580, 19332, 39456]
+    },
+    {
+      "features": [519, 356, 915, 702, 261],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-10405, 7157, 294]
+    },
+    {
+      "features": [144, 253, 210, 41, 412],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11255, 2185, -7381]
+    },
+    {
+      "features": [144, 141, 398, 79, 0],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [10725, 2347, -7428]
+    },
+    {
+      "features": [624, 500, 560, 413, 382],
+      "expectedRegime": 1,
+      "expectedLabel": "VolatileSkew",
+      "expectedFeeBps": 35,
+      "expectedLogits": [-6629, 6451, -1973]
+    },
+    {
+      "features": [107, 265, 386, 17, 354],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11260, 2183, -7381]
+    },
+    {
+      "features": [125, 209, 139, 224, 393],
+      "expectedRegime": 0,
+      "expectedLabel": "CalmRetail",
+      "expectedFeeBps": 5,
+      "expectedLogits": [11163, 2213, -7389]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "status": "awaiting_deployment",
+  "networkOrigin": "Base Sepolia (84532)",
+  "networkReactive": "Reactive Lasna (5318007)",
+  "poolAddress": null,
+  "reactiveAddress": null,
+  "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
+  "callbackState": null,
+  "txs": null
+}

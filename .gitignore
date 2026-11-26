@@ -1,0 +1,8 @@
+node_modules/
+target/
+dist/
+artifacts/
+.deployer.local.json
+.deployment.local.json
+web/.ui-check/
+*.log

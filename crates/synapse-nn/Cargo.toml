@@ -1,0 +1,22 @@
+[package]
+name = "synapse-nn"
+version = "0.1.0"
+edition = "2024"
+description = "Deterministic quantized MLP trainer, Keccak-256 weight committer, and Solidity/UI codegen for SynapseAMM"
+license = "MIT"
+
+[[bin]]
+name = "synapse-train"
+path = "src/main.rs"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
