@@ -19,10 +19,14 @@ const DEPLOYMENT_PATH = path.join(ROOT, '.deployment.local.json');
 const WEB_DEPLOYMENT_PATH = path.join(ROOT, 'web/src/generated/live-deployment.json');
 
 const BASE_SEPOLIA_RPC = 'https://sepolia.base.org';
+const ETH_SEPOLIA_RPC = 'https://ethereum-sepolia-rpc.publicnode.com';
 const LASNA_RPC = 'https://lasna-rpc.rnk.dev/';
+
 const BASE_CALLBACK_PROXY = '0x476F44b11F5C942c58f4c8E3d0300E5710743585';
 const BASE_LREACT_FAUCET = '0x2afaFD298b23b62760711756088F75B7409f5967';
-const CALLBACK_GAS_LIMIT = 500_000n;
+const ETH_CALLBACK_PROXY = '0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4';
+const ETH_LREACT_FAUCET = '0x9b9BB25f1A81078C544C829c5EB7822d747Cf434';
+const CALLBACK_GAS_LIMIT = 1_500_000n;
 
 const baseSepolia = defineChain({
   id: 84532,
@@ -30,6 +34,14 @@ const baseSepolia = defineChain({
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: { default: { http: [BASE_SEPOLIA_RPC] } },
   blockExplorers: { default: { name: 'BaseScan Sepolia', url: 'https://sepolia.basescan.org' } },
+});
+
+const ethSepolia = defineChain({
+  id: 11155111,
+  name: 'Ethereum Sepolia',
+  nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
+  rpcUrls: { default: { http: [ETH_SEPOLIA_RPC] } },
+  blockExplorers: { default: { name: 'Etherscan Sepolia', url: 'https://sepolia.etherscan.io' } },
 });
 
 const lasnaOmni = defineChain({
@@ -65,14 +77,14 @@ async function waitForLasnaBalance(lasnaClient, address, minBalance) {
   return await lasnaClient.getBalance({ address });
 }
 
-async function pollForPolicyUpdate(baseClient, poolAddress, poolAbi, minSeq, timeoutMs = 120_000) {
+async function pollForPolicyUpdate(originClient, poolAddress, poolAbi, minSeq, timeoutMs = 120_000) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
     const [lastPolicySwapSeq, feeBps, currentRegime, policyUpdates] = await Promise.all([
-      baseClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'lastPolicySwapSeq' }),
-      baseClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'feeBps' }),
-      baseClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'currentRegime' }),
-      baseClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'policyUpdates' }),
+      originClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'lastPolicySwapSeq' }),
+      originClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'feeBps' }),
+      originClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'currentRegime' }),
+      originClient.readContract({ address: poolAddress, abi: poolAbi, functionName: 'policyUpdates' }),
     ]);
     if (lastPolicySwapSeq >= minSeq) {
       return { lastPolicySwapSeq, feeBps, currentRegime, policyUpdates };
@@ -80,6 +92,75 @@ async function pollForPolicyUpdate(baseClient, poolAddress, poolAbi, minSeq, tim
     await new Promise((r) => setTimeout(r, 2500));
   }
   return null;
+}
+
+function selectDeploymentPlan(baseBal, ethBal, lasnaBal) {
+  if (baseBal >= parseEther('0.009')) {
+    const high = baseBal >= parseEther('0.03');
+    const med = baseBal >= parseEther('0.02');
+    return {
+      mode: 'base-sepolia-primary',
+      originChain: baseSepolia,
+      originRpc: BASE_SEPOLIA_RPC,
+      callbackProxy: BASE_CALLBACK_PROXY,
+      explorerBase: 'https://sepolia.basescan.org',
+      faucetChain: baseSepolia,
+      faucetRpc: BASE_SEPOLIA_RPC,
+      faucetContract: BASE_LREACT_FAUCET,
+      faucetEth: high ? parseEther('0.015') : med ? parseEther('0.01') : parseEther('0.005'),
+      poolReserveEth: high ? parseEther('0.005') : med ? parseEther('0.003') : parseEther('0.002'),
+      proxyReserveEth: high ? parseEther('0.005') : med ? parseEther('0.003') : parseEther('0.002'),
+      minLasnaTarget: high ? parseEther('0.8') : med ? parseEther('0.5') : parseEther('0.35'),
+      reactiveFunding: high ? parseEther('0.6') : med ? parseEther('0.4') : parseEther('0.3'),
+    };
+  }
+
+  if (baseBal >= parseEther('0.00008') && (ethBal >= parseEther('0.015') || lasnaBal >= parseEther('0.5'))) {
+    return {
+      mode: 'hybrid-l1-faucet-to-base-sepolia',
+      originChain: baseSepolia,
+      originRpc: BASE_SEPOLIA_RPC,
+      callbackProxy: BASE_CALLBACK_PROXY,
+      explorerBase: 'https://sepolia.basescan.org',
+      faucetChain: ethSepolia,
+      faucetRpc: ETH_SEPOLIA_RPC,
+      faucetContract: ETH_LREACT_FAUCET,
+      faucetEth: parseEther('0.015'),
+      poolReserveEth: parseEther('0.00004'),
+      proxyReserveEth: parseEther('0.00003'),
+      minLasnaTarget: parseEther('0.5'),
+      reactiveFunding: parseEther('0.45'),
+    };
+  }
+
+  if (ethBal >= parseEther('0.02') || (ethBal >= parseEther('0.006') && lasnaBal >= parseEther('0.45'))) {
+    const hasExistingLasna = lasnaBal >= parseEther('0.45');
+    return {
+      mode: 'ethereum-sepolia-primary',
+      originChain: ethSepolia,
+      originRpc: ETH_SEPOLIA_RPC,
+      callbackProxy: ETH_CALLBACK_PROXY,
+      explorerBase: 'https://sepolia.etherscan.io',
+      faucetChain: ethSepolia,
+      faucetRpc: ETH_SEPOLIA_RPC,
+      faucetContract: ETH_LREACT_FAUCET,
+      faucetEth: parseEther('0.015'),
+      poolReserveEth: parseEther('0.003'),
+      proxyReserveEth: parseEther('0.003'),
+      minLasnaTarget: hasExistingLasna ? parseEther('0.45') : parseEther('0.8'),
+      reactiveFunding: hasExistingLasna ? parseEther('0.35') : parseEther('0.6'),
+    };
+  }
+
+  throw new Error(
+    `Insufficient testnet balances for ${accountLabel(baseBal, ethBal, lasnaBal)}. ` +
+      'Need >= 0.009 Base Sepolia ETH, OR >= 0.02 Ethereum Sepolia ETH (e.g. Google Cloud Web3 Faucet), ' +
+      'OR >= 0.00008 Base Sepolia ETH + >= 0.015 Ethereum Sepolia ETH.',
+  );
+}
+
+function accountLabel(baseBal, ethBal, lasnaBal) {
+  return `Base=${formatEther(baseBal)} ETH, Sepolia=${formatEther(ethBal)} ETH, Lasna=${formatEther(lasnaBal)} lREACT`;
 }
 
 async function main() {
@@ -92,103 +173,158 @@ async function main() {
   ]);
 
   const basePublic = createPublicClient({ chain: baseSepolia, transport: http(BASE_SEPOLIA_RPC) });
-  const baseWallet = createWalletClient({ account, chain: baseSepolia, transport: http(BASE_SEPOLIA_RPC) });
+  const ethPublic = createPublicClient({ chain: ethSepolia, transport: http(ETH_SEPOLIA_RPC) });
   const lasnaPublic = createPublicClient({ chain: lasnaOmni, transport: http(LASNA_RPC) });
   const lasnaWallet = createWalletClient({ account, chain: lasnaOmni, transport: http(LASNA_RPC) });
 
-  const baseBal = await basePublic.getBalance({ address: account.address });
+  const [baseBal, ethBal] = await Promise.all([
+    basePublic.getBalance({ address: account.address }),
+    ethPublic.getBalance({ address: account.address }),
+  ]);
   let lasnaBal = await lasnaPublic.getBalance({ address: account.address });
+
   console.log(`Deployer: ${account.address}`);
-  console.log(`Initial Base Sepolia ETH : ${formatEther(baseBal)}`);
-  console.log(`Initial Lasna lREACT     : ${formatEther(lasnaBal)}`);
+  console.log(`Initial balances -> ${accountLabel(baseBal, ethBal, lasnaBal)}`);
 
-  if (baseBal < parseEther('0.02')) {
-    throw new Error(`Need at least 0.02 Base Sepolia ETH at ${account.address} (currently ${formatEther(baseBal)})`);
-  }
+  const plan = selectDeploymentPlan(baseBal, ethBal, lasnaBal);
+  console.log(`Selected deployment mode: ${plan.mode} (Origin: ${plan.originChain.name})`);
 
-  const highTier = baseBal >= parseEther('0.03');
-  const faucetEth = highTier ? parseEther('0.015') : parseEther('0.01');
-  const poolReserveEth = highTier ? parseEther('0.005') : parseEther('0.003');
-  const proxyReserveEth = highTier ? parseEther('0.005') : parseEther('0.003');
-  const minLasnaTarget = highTier ? parseEther('0.8') : parseEther('0.5');
-  const reactiveFunding = highTier ? parseEther('0.6') : parseEther('0.4');
+  const originPublic = createPublicClient({ chain: plan.originChain, transport: http(plan.originRpc) });
+  const originWallet = createWalletClient({ account, chain: plan.originChain, transport: http(plan.originRpc) });
+  const faucetPublic = createPublicClient({ chain: plan.faucetChain, transport: http(plan.faucetRpc) });
+  const faucetWallet = createWalletClient({ account, chain: plan.faucetChain, transport: http(plan.faucetRpc) });
 
   let faucetTx = null;
-  if (lasnaBal < minLasnaTarget) {
-    console.log(`Requesting lREACT via Base Sepolia lREACT Faucet (${formatEther(faucetEth)} ETH)...`);
-    faucetTx = await baseWallet.writeContract({
-      address: BASE_LREACT_FAUCET,
+  if (lasnaBal < plan.minLasnaTarget) {
+    console.log(
+      `Requesting lREACT on ${plan.faucetChain.name} (${formatEther(plan.faucetEth)} ETH -> ${plan.faucetContract})...`,
+    );
+    faucetTx = await faucetWallet.writeContract({
+      address: plan.faucetContract,
       abi: FAUCET_ABI,
       functionName: 'request',
       args: [account.address],
-      value: faucetEth,
+      value: plan.faucetEth,
     });
-    await basePublic.waitForTransactionReceipt({ hash: faucetTx });
-    console.log(`Faucet tx confirmed on Base Sepolia: ${faucetTx}`);
-    lasnaBal = await waitForLasnaBalance(lasnaPublic, account.address, minLasnaTarget);
+    await faucetPublic.waitForTransactionReceipt({ hash: faucetTx });
+    console.log(`Faucet tx confirmed on ${plan.faucetChain.name}: ${faucetTx}`);
+    lasnaBal = await waitForLasnaBalance(lasnaPublic, account.address, plan.minLasnaTarget);
     console.log(`Lasna lREACT balance after bridge: ${formatEther(lasnaBal)}`);
   }
 
-  const [baseNonce, lasnaNonce] = await Promise.all([
-    basePublic.getTransactionCount({ address: account.address }),
+  const [originNonce, lasnaNonce] = await Promise.all([
+    originPublic.getTransactionCount({ address: account.address }),
     lasnaPublic.getTransactionCount({ address: account.address }),
   ]);
 
-  const predictedPool = getContractAddress({ from: account.address, nonce: BigInt(baseNonce) });
+  const predictedPool = getContractAddress({ from: account.address, nonce: BigInt(originNonce) });
   const predictedReactive = getContractAddress({ from: account.address, nonce: BigInt(lasnaNonce) });
 
-  console.log(`Deploying DynamicFeePool on Base Sepolia -> ${predictedPool}`);
-  const deployPoolTx = await baseWallet.deployContract({
-    abi: poolArtifact.abi,
-    bytecode: poolArtifact.bytecode,
-    args: [BASE_CALLBACK_PROXY, predictedReactive, parityData.modelHash, parseEther('1000'), parseEther('1000')],
-    value: poolReserveEth,
-  });
-  const poolReceipt = await basePublic.waitForTransactionReceipt({ hash: deployPoolTx });
-  const poolAddress = poolReceipt.contractAddress;
+  const reusePoolIdx = process.argv.indexOf('--pool');
+  const existingPoolAddress = reusePoolIdx >= 0 ? process.argv[reusePoolIdx + 1] : null;
 
+  let deployPoolTx = null;
   let fundProxyTx = null;
-  console.log(`Funding Base Callback Proxy reserve (${formatEther(proxyReserveEth)} ETH) for ${poolAddress}...`);
-  try {
-    fundProxyTx = await baseWallet.writeContract({
-      address: BASE_CALLBACK_PROXY,
-      abi: PROXY_ABI,
-      functionName: 'depositTo',
-      args: [poolAddress],
-      value: proxyReserveEth,
+  let poolAddress = existingPoolAddress;
+  let poolBlockStart = await originPublic.getBlockNumber();
+
+  if (existingPoolAddress) {
+    console.log(`Reusing existing DynamicFeePool on ${plan.originChain.name} -> ${existingPoolAddress}`);
+    const existingSender = await originPublic.readContract({
+      address: existingPoolAddress,
+      abi: poolArtifact.abi,
+      functionName: '_CALLBACK_SENDER',
     });
-    await basePublic.waitForTransactionReceipt({ hash: fundProxyTx });
-    console.log(`Proxy reserve funded: ${fundProxyTx}`);
-  } catch (err) {
-    console.warn(`Skipped optional proxy.depositTo (pool holds ${formatEther(poolReserveEth)} ETH directly): ${err.shortMessage || err.message}`);
+    if (existingSender.toLowerCase() !== predictedReactive.toLowerCase()) {
+      throw new Error(
+        `Existing pool expects callback sender ${existingSender}, but predicted Lasna nonce ${lasnaNonce} gives ${predictedReactive}`,
+      );
+    }
+    const latestBlock = await originPublic.getBlockNumber();
+    poolBlockStart = latestBlock > 50n ? latestBlock - 50n : 0n;
+  } else {
+    console.log(`Deploying DynamicFeePool on ${plan.originChain.name} -> ${predictedPool}`);
+    deployPoolTx = await originWallet.deployContract({
+      abi: poolArtifact.abi,
+      bytecode: poolArtifact.bytecode,
+      args: [plan.callbackProxy, predictedReactive, parityData.modelHash, parseEther('1000'), parseEther('1000')],
+      value: plan.poolReserveEth,
+    });
+    const poolReceipt = await originPublic.waitForTransactionReceipt({ hash: deployPoolTx });
+    poolAddress = poolReceipt.contractAddress;
+    poolBlockStart = poolReceipt.blockNumber;
+
+    console.log(`Funding Callback Proxy reserve (${formatEther(plan.proxyReserveEth)} ETH) for ${poolAddress}...`);
+    try {
+      fundProxyTx = await originWallet.writeContract({
+        address: plan.callbackProxy,
+        abi: PROXY_ABI,
+        functionName: 'depositTo',
+        args: [poolAddress],
+        value: plan.proxyReserveEth,
+      });
+      await originPublic.waitForTransactionReceipt({ hash: fundProxyTx });
+      console.log(`Proxy reserve funded: ${fundProxyTx}`);
+    } catch (err) {
+      console.warn(
+        `Skipped optional proxy.depositTo (pool holds ${formatEther(plan.poolReserveEth)} ETH directly): ${err.shortMessage || err.message}`,
+      );
+    }
   }
 
-  console.log(`Deploying NeuralFeeReactive on Lasna -> ${predictedReactive}`);
+  const lasnaGasPrice = await lasnaPublic.getGasPrice();
+  const maxPriorityFeePerGas = 1_000_000_000n;
+  const maxFeePerGas = lasnaGasPrice + maxPriorityFeePerGas * 2n;
+
+  console.log(`Deploying NeuralFeeReactive on Lasna (chain ${plan.originChain.id}) -> ${predictedReactive}`);
   const deployReactiveTx = await lasnaWallet.deployContract({
     abi: reactiveArtifact.abi,
     bytecode: reactiveArtifact.bytecode,
-    args: [84532n, 84532n, poolAddress, poolAddress, CALLBACK_GAS_LIMIT],
-    value: reactiveFunding,
+    args: [
+      BigInt(plan.originChain.id),
+      BigInt(plan.originChain.id),
+      poolAddress,
+      poolAddress,
+      CALLBACK_GAS_LIMIT,
+    ],
+    value: plan.reactiveFunding,
+    maxFeePerGas,
+    maxPriorityFeePerGas,
   });
   const reactiveReceipt = await lasnaPublic.waitForTransactionReceipt({ hash: deployReactiveTx });
   const reactiveAddress = reactiveReceipt.contractAddress;
 
-  console.log('Executing live Toxic MEV burst demonstration swaps on Base Sepolia...');
+  console.log(`Executing live 3-regime demonstration swaps on ${plan.originChain.name}...`);
+  const swapInputs = [
+    { label: 'Calm retail (5 ETH)', amount: parseEther('5') },
+    { label: 'Volatile skew (150 ETH)', amount: parseEther('150') },
+    { label: 'Toxic escalation (180 ETH)', amount: parseEther('180') },
+    { label: 'Toxic MEV burst #1 (180 ETH)', amount: parseEther('180') },
+    { label: 'Toxic MEV burst #2 (180 ETH)', amount: parseEther('180') },
+  ];
   const swapTxs = [];
-  for (let i = 0; i < 4; i += 1) {
-    const swapTx = await baseWallet.writeContract({
+  for (let i = 0; i < swapInputs.length; i += 1) {
+    const swapTx = await originWallet.writeContract({
       address: poolAddress,
       abi: poolArtifact.abi,
       functionName: 'swap',
-      args: [true, parseEther('150')],
+      args: [true, swapInputs[i].amount],
+      gas: 400_000n,
     });
-    await basePublic.waitForTransactionReceipt({ hash: swapTx });
+    const r = await originPublic.waitForTransactionReceipt({ hash: swapTx });
+    if (r.status !== 'success') {
+      throw new Error(`Swap #${i + 1} (${swapInputs[i].label}) reverted: ${swapTx}`);
+    }
     swapTxs.push(swapTx);
-    console.log(`Swap #${i + 1} tx: ${swapTx}`);
+    console.log(`Swap #${i + 1} [${swapInputs[i].label}] tx: ${swapTx}`);
   }
 
-  console.log('Waiting for Reactive Lasna inference & Base Sepolia callback update...');
-  const callbackState = await pollForPolicyUpdate(basePublic, poolAddress, poolArtifact.abi, 1n);
+  console.log(`Waiting for Reactive Lasna inference & ${plan.originChain.name} callback updates...`);
+  let callbackState = await pollForPolicyUpdate(originPublic, poolAddress, poolArtifact.abi, 4n, 150_000);
+  if (!callbackState) {
+    // Fallback check in case at least swapSeq >= 1 landed cleanly.
+    callbackState = await pollForPolicyUpdate(originPublic, poolAddress, poolArtifact.abi, 1n, 10_000);
+  }
 
   const [reactiveLogs, callbackLogs] = await Promise.all([
     lasnaPublic
@@ -199,28 +335,44 @@ async function main() {
         toBlock: 'latest',
       })
       .catch(() => []),
-    basePublic
+    originPublic
       .getLogs({
         address: poolAddress,
         event: FEE_POLICY_UPDATED_EVENT,
-        fromBlock: poolReceipt.blockNumber,
+        fromBlock: poolBlockStart,
         toBlock: 'latest',
       })
       .catch(() => []),
   ]);
 
+  const inferenceEvents = reactiveLogs.map((l) => ({
+    swapSeq: l.args.swapSeq?.toString(),
+    regime: Number(l.args.regime),
+    feeBps: Number(l.args.feeBps),
+    txHash: l.transactionHash,
+  }));
+  const feeUpdateEvents = callbackLogs.map((l) => ({
+    sourceSwapSeq: l.args.sourceSwapSeq?.toString(),
+    regime: Number(l.args.regime),
+    newFeeBps: Number(l.args.newFeeBps),
+    txHash: l.transactionHash,
+  }));
+  console.log('Lasna NeuralInferenceComputed events:', inferenceEvents);
+  console.log('Origin FeePolicyUpdated events:', feeUpdateEvents);
+
   const reactiveTxs = [...new Set(reactiveLogs.map((log) => log.transactionHash))];
   const callbackTxs = [...new Set(callbackLogs.map((log) => log.transactionHash))];
 
   const summary = {
-    status: callbackState ? 'live_verified' : 'deployed_pending_callback',
-    networkOrigin: 'Base Sepolia (84532)',
+    status: callbackTxs.length > 0 && callbackState ? 'live_verified' : 'deployed_pending_callback',
+    mode: plan.mode,
+    networkOrigin: `${plan.originChain.name} (${plan.originChain.id})`,
     networkReactive: 'Reactive Lasna (5318007)',
     deployer: account.address,
     modelHash: parityData.modelHash,
     poolAddress,
     reactiveAddress,
-    callbackProxy: BASE_CALLBACK_PROXY,
+    callbackProxy: plan.callbackProxy,
     txs: {
       faucetTx,
       deployPoolTx,
@@ -230,12 +382,16 @@ async function main() {
       reactiveTxs,
       callbackTxs,
     },
+    events: {
+      inferenceEvents,
+      feeUpdateEvents,
+    },
     explorers: {
-      poolContract: `https://sepolia.basescan.org/address/${poolAddress}`,
+      poolContract: `${plan.explorerBase}/address/${poolAddress}`,
       reactiveContract: `https://lasna.reactscan.net/address/${reactiveAddress}`,
-      originSwapTx: swapTxs[0] ? `https://sepolia.basescan.org/tx/${swapTxs[0]}` : null,
+      originSwapTx: swapTxs[0] ? `${plan.explorerBase}/tx/${swapTxs[0]}` : null,
       reactiveInferenceTx: reactiveTxs[0] ? `https://lasna.reactscan.net/tx/${reactiveTxs[0]}` : null,
-      destinationCallbackTx: callbackTxs[0] ? `https://sepolia.basescan.org/tx/${callbackTxs[0]}` : null,
+      destinationCallbackTx: callbackTxs[0] ? `${plan.explorerBase}/tx/${callbackTxs[0]}` : null,
     },
     callbackState: callbackState
       ? {

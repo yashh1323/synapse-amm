@@ -13,6 +13,13 @@ const baseSepolia = defineChain({
   rpcUrls: { default: { http: ['https://sepolia.base.org'] } },
 });
 
+const ethSepolia = defineChain({
+  id: 11155111,
+  name: 'Ethereum Sepolia',
+  nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
+  rpcUrls: { default: { http: ['https://ethereum-sepolia-rpc.publicnode.com'] } },
+});
+
 const lasnaOmni = defineChain({
   id: 5318007,
   name: 'Reactive Lasna',
@@ -54,16 +61,22 @@ async function loadOrCreateWallet() {
 async function main() {
   const { address, created } = await loadOrCreateWallet();
   const baseClient = createPublicClient({ chain: baseSepolia, transport: http('https://sepolia.base.org') });
+  const ethClient = createPublicClient({
+    chain: ethSepolia,
+    transport: http('https://ethereum-sepolia-rpc.publicnode.com'),
+  });
   const lasnaClient = createPublicClient({ chain: lasnaOmni, transport: http('https://lasna-rpc.rnk.dev/') });
 
-  const [baseBal, lasnaBal] = await Promise.all([
+  const [baseBal, ethBal, lasnaBal] = await Promise.all([
     baseClient.getBalance({ address }).catch(() => null),
+    ethClient.getBalance({ address }).catch(() => null),
     lasnaClient.getBalance({ address }).catch(() => null),
   ]);
 
   console.log(`Testnet Deployer (${created ? 'generated new' : 'existing'}): ${address}`);
-  console.log(`  Base Sepolia ETH : ${baseBal !== null ? formatEther(baseBal) : 'RPC unreachable'}`);
-  console.log(`  Lasna lREACT     : ${lasnaBal !== null ? formatEther(lasnaBal) : 'RPC unreachable'}`);
+  console.log(`  Base Sepolia ETH     : ${baseBal !== null ? formatEther(baseBal) : 'RPC unreachable'}`);
+  console.log(`  Ethereum Sepolia ETH : ${ethBal !== null ? formatEther(ethBal) : 'RPC unreachable'}`);
+  console.log(`  Lasna lREACT         : ${lasnaBal !== null ? formatEther(lasnaBal) : 'RPC unreachable'}`);
 }
 
 main().catch((err) => {

@@ -13,6 +13,7 @@ interface InferenceResult {
 
 interface DeploymentManifest {
   status?: string;
+  mode?: string;
   networkOrigin: string;
   networkReactive: string;
   poolAddress: string | null;
@@ -26,11 +27,24 @@ interface DeploymentManifest {
   } | null;
   txs: {
     faucetTx?: string | null;
-    deployPoolTx?: string;
-    fundProxyTx?: string;
-    deployReactiveTx?: string;
+    deployPoolTx?: string | null;
+    fundProxyTx?: string | null;
+    deployReactiveTx?: string | null;
     swapTxs?: string[];
+    reactiveTxs?: string[];
+    callbackTxs?: string[];
   } | null;
+  events?: {
+    inferenceEvents?: Array<{ swapSeq: string; regime: number; feeBps: number; txHash: string }>;
+    feeUpdateEvents?: Array<{ sourceSwapSeq: string; regime: number; newFeeBps: number; txHash: string }>;
+  };
+  explorers?: {
+    poolContract?: string | null;
+    reactiveContract?: string | null;
+    originSwapTx?: string | null;
+    reactiveInferenceTx?: string | null;
+    destinationCallbackTx?: string | null;
+  };
 }
 
 const deployment = liveDeployment as DeploymentManifest;
@@ -46,6 +60,13 @@ const FEATURE_LABELS = [
   'One-sided streak',
 ] as const;
 
+const ethSepolia = defineChain({
+  id: 11155111,
+  name: 'Ethereum Sepolia',
+  nativeCurrency: { name: 'Sepolia Ether', symbol: 'ETH', decimals: 18 },
+  rpcUrls: { default: { http: ['https://ethereum-sepolia-rpc.publicnode.com'] } },
+});
+
 const baseSepolia = defineChain({
   id: 84532,
   name: 'Base Sepolia',
@@ -60,7 +81,11 @@ const lasnaOmni = defineChain({
   rpcUrls: { default: { http: ['https://lasna-rpc.rnk.dev/'] } },
 });
 
-const baseClient = createPublicClient({ chain: baseSepolia, transport: http('https://sepolia.base.org') });
+const isSepoliaOrigin = deployment.networkOrigin.includes('11155111');
+const originClient = isSepoliaOrigin
+  ? createPublicClient({ chain: ethSepolia, transport: http('https://ethereum-sepolia-rpc.publicnode.com') })
+  : createPublicClient({ chain: baseSepolia, transport: http('https://sepolia.base.org') });
+const originLabel = isSepoliaOrigin ? 'Sepolia' : 'Base Sepolia';
 const lasnaClient = createPublicClient({ chain: lasnaOmni, transport: http('https://lasna-rpc.rnk.dev/') });
 
 /**
@@ -304,6 +329,13 @@ function syncSliderDom() {
   });
 }
 
+function formatProofCell(value: string, url?: string | null) {
+  if (url) {
+    return `<a href="${url}" target="_blank" rel="noopener noreferrer"><code>${value}</code></a>`;
+  }
+  return `<code>${value}</code>`;
+}
+
 function renderLedgerRows() {
   const pill = document.getElementById('deployment-state-pill');
   const banner = document.getElementById('deployment-state-banner');
@@ -311,35 +343,56 @@ function renderLedgerRows() {
   if (!pill || !banner || !tbody) return;
 
   const isLive = Boolean(deployment.poolAddress && deployment.reactiveAddress);
-  pill.textContent = isLive ? 'Live testnet deployed' : 'Awaiting testnet deployment (Ganache verified)';
+  const feeUpdates = deployment.events?.feeUpdateEvents ?? [];
+  const originExplorer = deployment.networkOrigin.includes('11155111')
+    ? 'https://sepolia.etherscan.io'
+    : 'https://sepolia.basescan.org';
+
+  pill.textContent = isLive ? 'Live testnet verified' : 'Awaiting testnet deployment (Ganache verified)';
   banner.textContent = isLive
-    ? 'Live Reactive Omni contracts deployed on Base Sepolia and Lasna Testnet.'
-    : 'Local Rust trainer, 100/100 EVM parity, and full 3-regime Ganache loop verified; deploy to live Base Sepolia + Lasna to populate explorer links.';
+    ? `Live Reactive Omni deployment across ${deployment.networkOrigin} and ${deployment.networkReactive}. Observed autonomous regime sequence: 30 -> 5 -> 35 -> 100 bps.`
+    : 'Local Rust trainer, 100/100 EVM parity, and full 3-regime Ganache loop verified; deploy to live testnet to populate explorer links.';
 
   const rows = [
     {
-      stage: '1. Origin swap',
-      network: 'Base Sepolia (84532)',
-      contract: deployment.poolAddress ?? 'DynamicFeePool (local verified)',
-      state: 'Emits SwapExecuted(seq, amountIn, timestamp)',
-      proof: deployment.txs?.swapTxs?.[0] ?? 'Local Ganache parity pass',
+      stage: '1. Origin pool contract',
+      network: deployment.networkOrigin,
+      contract: formatProofCell(deployment.poolAddress ?? 'DynamicFeePool (local verified)', deployment.explorers?.poolContract),
+      state: 'Initial baseline 30 bps; emits SwapExecuted',
+      proof: formatProofCell(
+        deployment.txs?.swapTxs?.[0] ?? 'Local Ganache parity pass',
+        deployment.explorers?.originSwapTx,
+      ),
     },
     {
-      stage: '2. Reactive neural inference',
-      network: 'Reactive Lasna (5318007)',
-      contract: deployment.reactiveAddress ?? 'NeuralFeeReactive (local verified)',
+      stage: '2. Reactive neural engine',
+      network: deployment.networkReactive,
+      contract: formatProofCell(deployment.reactiveAddress ?? 'NeuralFeeReactive (local verified)', deployment.explorers?.reactiveContract),
       state: '5 → 8 → 4 → 3 MLP (SCALE=1024)',
-      proof: deployment.txs?.deployReactiveTx ?? `MODEL_HASH ${modelMeta.modelHash.slice(0, 14)}…`,
+      proof: formatProofCell(
+        deployment.txs?.reactiveTxs?.[0] ?? `MODEL_HASH ${modelMeta.modelHash.slice(0, 14)}…`,
+        deployment.explorers?.reactiveInferenceTx,
+      ),
     },
     {
-      stage: '3. Destination fee update',
-      network: 'Base Sepolia (84532)',
-      contract: deployment.callbackProxy,
+      stage: '3. Destination callbacks',
+      network: deployment.networkOrigin,
+      contract: formatProofCell(deployment.callbackProxy, `${originExplorer}/address/${deployment.callbackProxy}`),
       state: deployment.callbackState
-        ? `${deployment.callbackState.feeBps} bps (${deployment.callbackState.policyUpdates} updates)`
+        ? `${deployment.callbackState.feeBps} bps (${deployment.callbackState.policyUpdates} live updates)`
         : '30 → 5 → 35 → 100 bps verified',
-      proof: deployment.txs?.deployPoolTx ?? '100/100 golden vectors pass',
+      proof: formatProofCell(
+        deployment.txs?.callbackTxs?.[0] ?? '100/100 golden vectors pass',
+        deployment.explorers?.destinationCallbackTx,
+      ),
     },
+    ...feeUpdates.map((ev) => ({
+      stage: `Callback #${ev.sourceSwapSeq}`,
+      network: deployment.networkOrigin,
+      contract: formatProofCell(deployment.poolAddress ?? 'DynamicFeePool', deployment.explorers?.poolContract),
+      state: `${REGIME_LABELS[ev.regime]} → ${ev.newFeeBps} bps`,
+      proof: formatProofCell(ev.txHash, `${originExplorer}/tx/${ev.txHash}`),
+    })),
   ];
 
   tbody.innerHTML = rows
@@ -348,9 +401,9 @@ function renderLedgerRows() {
         <tr>
           <td>${r.stage}</td>
           <td>${r.network}</td>
-          <td><code>${r.contract}</code></td>
+          <td>${r.contract}</td>
           <td class="num">${r.state}</td>
-          <td><code>${r.proof}</code></td>
+          <td>${r.proof}</td>
         </tr>
       `,
     )
@@ -366,7 +419,7 @@ async function refreshRpcs() {
 
   baseDot.className = 'dot dot--loading';
   lasnaDot.className = 'dot dot--loading';
-  baseText.textContent = 'Base Sepolia connecting…';
+  baseText.textContent = `${originLabel} connecting…`;
   lasnaText.textContent = 'Lasna connecting…';
 
   const probe = async (
@@ -388,7 +441,7 @@ async function refreshRpcs() {
   };
 
   await Promise.all([
-    probe(baseClient, 'Base Sepolia', baseDot, baseText),
+    probe(originClient, originLabel, baseDot, baseText),
     probe(lasnaClient, 'Lasna Omni', lasnaDot, lasnaText),
   ]);
 }

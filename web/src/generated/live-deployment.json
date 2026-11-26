@@ -1,10 +1,111 @@
 {
-  "status": "awaiting_deployment",
-  "networkOrigin": "Base Sepolia (84532)",
+  "status": "live_verified",
+  "mode": "ethereum-sepolia-primary",
+  "networkOrigin": "Ethereum Sepolia (11155111)",
   "networkReactive": "Reactive Lasna (5318007)",
-  "poolAddress": null,
-  "reactiveAddress": null,
-  "callbackProxy": "0x476F44b11F5C942c58f4c8E3d0300E5710743585",
-  "callbackState": null,
-  "txs": null
+  "deployer": "0xb3505bbB44cdc1e0EA5315bcaae49AA60Ed855BA",
+  "modelHash": "0x39e509cce398a525f3a82a0f42164da679ff2641733ad890e415db856da2edad",
+  "poolAddress": "0xe6357b676b17b35158fe75110681e48ee1e1a984",
+  "reactiveAddress": "0xd2f1da49444ae41d7b217bda65c34949974242be",
+  "callbackProxy": "0xAa14d9Cd0f788Ca23d11805986C1d8bd035D23b4",
+  "txs": {
+    "faucetTx": null,
+    "deployPoolTx": "0xb6b417c45f0927770dc44cec3ae9226298e32fc4969428a9daf46609cd8b15cd",
+    "fundProxyTx": "0x4bc556879de0cc9d02a66f40e58bafe69717874bee89a326673a9c88a172513e",
+    "deployReactiveTx": "0xc150237fd648da276ba9c2cb746d50dd56e45142f9fb2ee551170f0442537b88",
+    "swapTxs": [
+      "0xbf3cf5138bec19ca7cefc1887bc09adfb9ed362d8fc57f0c5daea71137577559",
+      "0x6655f655023ee5bbf172c0e4b63712edd4171f0a34aa9dc120fe477030d6ff3a",
+      "0x1a88d2d08ad87e51a3819684673e038c577380e4c3a38d5c451bd9e6f792dfe0",
+      "0x7af4f3104257c3dddd2bf93c2b3b16b110ba6b6d93459efd4ef52f60bd97f329",
+      "0x0847c339917bba6d9f4825e3577e2eae7b5ff20fd24ba3ced4a68dfb2d899c76"
+    ],
+    "reactiveTxs": [
+      "0x7c8cb133b22fb7d63477fbff3e6b20fd6f10ee4e0bec94e630dac58425c304a4",
+      "0x688322114c0cd90e22aa566b162e52acba60e684a822363da0c6d7ef99d56705",
+      "0xb10c800b18b5dc05319bdf1368e2e60d830e875c95bb2483a572c2d99d9d8a6f",
+      "0x018672361b49f6ab33b2b6f646d178fe5b4b5d72b1e2f9ab93936298606eee80",
+      "0x979bdbbe4f0dec350ed587f225a9f4e19f7d7b18b33e62ca13ac1c6d516188b7"
+    ],
+    "callbackTxs": [
+      "0xa07603d2b2a18c05a315fc07439912a5466545a3aa5cd94fdc8b149d274b537a",
+      "0xb783c5520567ddafc7c1c81c1b8340f7db08d9c2d310bd0de7a8b0ebf03c5d2c",
+      "0x0f1d26abcb5749062f3c8d9b588a1f8a0278eaeeb40fec968eac489df88f9476",
+      "0xf5a956cf5ca0ccc11889d19d5eadefb3a9a1b9f5cf5ccc56ddbf4222b6afba02"
+    ]
+  },
+  "events": {
+    "inferenceEvents": [
+      {
+        "swapSeq": "1",
+        "regime": 0,
+        "feeBps": 5,
+        "txHash": "0x7c8cb133b22fb7d63477fbff3e6b20fd6f10ee4e0bec94e630dac58425c304a4"
+      },
+      {
+        "swapSeq": "2",
+        "regime": 1,
+        "feeBps": 35,
+        "txHash": "0x688322114c0cd90e22aa566b162e52acba60e684a822363da0c6d7ef99d56705"
+      },
+      {
+        "swapSeq": "3",
+        "regime": 2,
+        "feeBps": 100,
+        "txHash": "0xb10c800b18b5dc05319bdf1368e2e60d830e875c95bb2483a572c2d99d9d8a6f"
+      },
+      {
+        "swapSeq": "4",
+        "regime": 2,
+        "feeBps": 100,
+        "txHash": "0x018672361b49f6ab33b2b6f646d178fe5b4b5d72b1e2f9ab93936298606eee80"
+      },
+      {
+        "swapSeq": "5",
+        "regime": 2,
+        "feeBps": 100,
+        "txHash": "0x979bdbbe4f0dec350ed587f225a9f4e19f7d7b18b33e62ca13ac1c6d516188b7"
+      }
+    ],
+    "feeUpdateEvents": [
+      {
+        "sourceSwapSeq": "1",
+        "regime": 0,
+        "newFeeBps": 5,
+        "txHash": "0xa07603d2b2a18c05a315fc07439912a5466545a3aa5cd94fdc8b149d274b537a"
+      },
+      {
+        "sourceSwapSeq": "2",
+        "regime": 1,
+        "newFeeBps": 35,
+        "txHash": "0xb783c5520567ddafc7c1c81c1b8340f7db08d9c2d310bd0de7a8b0ebf03c5d2c"
+      },
+      {
+        "sourceSwapSeq": "3",
+        "regime": 2,
+        "newFeeBps": 100,
+        "txHash": "0x0f1d26abcb5749062f3c8d9b588a1f8a0278eaeeb40fec968eac489df88f9476"
+      },
+      {
+        "sourceSwapSeq": "4",
+        "regime": 2,
+        "newFeeBps": 100,
+        "txHash": "0xf5a956cf5ca0ccc11889d19d5eadefb3a9a1b9f5cf5ccc56ddbf4222b6afba02"
+      }
+    ]
+  },
+  "explorers": {
+    "poolContract": "https://sepolia.etherscan.io/address/0xe6357b676b17b35158fe75110681e48ee1e1a984",
+    "reactiveContract": "https://lasna.reactscan.net/address/0xd2f1da49444ae41d7b217bda65c34949974242be",
+    "originSwapTx": "https://sepolia.etherscan.io/tx/0xbf3cf5138bec19ca7cefc1887bc09adfb9ed362d8fc57f0c5daea71137577559",
+    "reactiveInferenceTx": "https://lasna.reactscan.net/tx/0x7c8cb133b22fb7d63477fbff3e6b20fd6f10ee4e0bec94e630dac58425c304a4",
+    "destinationCallbackTx": "https://sepolia.etherscan.io/tx/0xa07603d2b2a18c05a315fc07439912a5466545a3aa5cd94fdc8b149d274b537a"
+  },
+  "callbackState": {
+    "lastPolicySwapSeq": "4",
+    "feeBps": 100,
+    "currentRegime": 2,
+    "policyUpdates": "4"
+  },
+  "deployedAt": "2026-11-26T13:10:08.544Z"
 }
