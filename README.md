@@ -2,6 +2,10 @@
 
 **Autonomous On-Chain Neural Dynamic-Fee AMM Controller for Reactive Omni (`Reactive Meets AI`)**
 
+- **Live Mission Control Dashboard:** https://yashh1323.github.io/synapse-amm/
+- **Demo Video (1080p MP4):** https://yashh1323.github.io/synapse-amm/demo/synapse-amm-demo.mp4
+- **Cover Banner:** `docs/cover.png`
+
 SynapseAMM eliminates static AMM swap fees (`30 bps` everywhere) that overcharge calm retail flow and leak LVR (Loss-Versus-Rebalancing) to toxic MEV arbitrageurs during one-sided bursts. A deterministic pure-Rust neural policy engine trains and quantizes a `5 -> 8 -> 4 -> 3` multilayer perceptron (`SCALE = 1024`), commits its `MODEL_HASH` via Ethereum Keccak-256, and compiles bit-for-bit identical `int256` EVM inference (`NeuralWeights.sol`) onto **Reactive Lasna (`5318007`)** to autonomously reprice swap fees (`5`, `35`, or `100 bps`) on **Ethereum Sepolia (`11155111`)** (and Base Sepolia `84532`) via `AbstractReactive` + `AbstractCallback`.
 
 ---

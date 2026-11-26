@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="SynapseAMM is an autonomous on-chain neural dynamic-fee AMM controller built with Rust, Solidity 0.8.29, and Reactive Omni."
+    />
+    <title>SynapseAMM: Reactive Neural Fee Policy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@500;600;700&family=Wix+Madefor+Text:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-C0TiDHK1.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BMMOKT1j.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#mission-control">Skip to neural fee policy workbench</a>
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <span class="brand__name">SynapseAMM</span>
+          <span class="brand__tag">Reactive Omni (Sepolia ↔ Lasna)</span>
+        </div>
+
+        <div class="status-strip" role="status" aria-live="polite">
+          <span class="status-pill" id="rpc-base-pill">
+            <span class="dot dot--loading" id="rpc-base-dot" aria-hidden="true"></span>
+            <span id="rpc-base-text">Sepolia connecting…</span>
+          </span>
+          <span class="status-pill" id="rpc-lasna-pill">
+            <span class="dot dot--loading" id="rpc-lasna-dot" aria-hidden="true"></span>
+            <span id="rpc-lasna-text">Lasna connecting…</span>
+          </span>
+          <button type="button" class="btn btn--ghost" id="btn-refresh-rpc">
+            Refresh RPCs
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="mission-control" class="container app-main">
+      <section class="hero-bar">
+        <div class="hero-bar__copy">
+          <h1>On-chain neural fee controller</h1>
+          <p class="lead">
+            Pure Rust fixed-point MLP quantized to <code>SCALE = 1024</code> and compiled bit-for-bit into
+            <code>NeuralWeights.sol</code> on Reactive Lasna to price AMM swap fees dynamically across EVM testnets.
+          </p>
+        </div>
+        <div class="hash-box" aria-label="Verified model commitment hash">
+          <span class="hash-box__label">Committed MODEL_HASH</span>
+          <code class="hash-box__value num" id="model-hash-readout">Loading…</code>
+          <span class="hash-box__meta num" id="model-accuracy-readout"></span>
+        </div>
+      </section>
+
+      <section class="workbench" aria-label="Interactive fixed-point neural policy workbench">
+        <article class="glass-panel neural-stage">
+          <div class="panel-head">
+            <div>
+              <h2>Fixed-point inference topology (5 → 8 → 4 → 3)</h2>
+              <p class="panel-sub">Hover or scrub swap microstructure signals to inspect every integer activation.</p>
+            </div>
+            <div class="fee-badge" id="active-fee-badge">
+              <span class="fee-badge__regime" id="active-regime-label">CalmRetail</span>
+              <strong class="fee-badge__bps num" id="active-fee-value">5 bps</strong>
+            </div>
+          </div>
+
+          <div class="svg-frame">
+            <svg
+              id="mlp-svg"
+              viewBox="0 0 680 330"
+              role="img"
+              aria-label="5 to 8 to 4 to 3 neural network activation diagram"
+            ></svg>
+          </div>
+
+          <div class="logits-row" id="logits-row" aria-label="Output class logits"></div>
+        </article>
+
+        <aside class="glass-panel control-stage">
+          <div class="panel-head panel-head--compact">
+            <div>
+              <h2>Order-flow regime probe</h2>
+              <p class="panel-sub">Matches Solidity <code>previewInference(int256[5])</code> identically.</p>
+            </div>
+          </div>
+
+          <div class="preset-group" role="group" aria-label="AMM market regime presets" id="preset-buttons"></div>
+
+          <form class="slider-stack" id="feature-sliders" novalidate></form>
+
+          <div class="parity-foot">
+            <span class="parity-foot__title">Determinism check</span>
+            <p class="parity-foot__desc">
+              All hidden ReLUs and output divisions use signed truncation toward zero (<code>Math.trunc(acc / 1024)</code>),
+              verified across 100 golden vectors in Ganache EVM.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="glass-panel ledger-section" aria-labelledby="ledger-heading">
+        <div class="panel-head">
+          <div>
+            <h2 id="ledger-heading">Cross-chain execution &amp; deployment ledger</h2>
+            <p class="panel-sub" id="deployment-state-banner">
+              Inspecting live testnet RPC health and cross-chain Reactive Omni status.
+            </p>
+          </div>
+          <span class="deploy-pill num" id="deployment-state-pill">Loading state…</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th>Stage</th>
+                <th>Network</th>
+                <th>Contract / Event</th>
+                <th class="num">State / Fee</th>
+                <th>Proof</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container app-footer">
+      <span>SynapseAMM: Reactive Omni Buildathon (Reactive Meets AI)</span>
+      <span class="num">Ethereum Sepolia (11155111) to Reactive Lasna (5318007)</span>
+    </footer>
+
+  </body>
+</html>
